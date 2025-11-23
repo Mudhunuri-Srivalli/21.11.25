@@ -1,0 +1,124 @@
+// Event Listeners on Forms 
+// 1️⃣ Which event fires when the user focuses inside an input field? 
+// A) blur B) focus C) change D) input 
+// Answer: B 
+// 2️⃣ Which event fires when the input field loses focus?
+//  A) blur B) change C) input D) submit 
+//   Answer: A 
+//  3️⃣ What does preventDefault() do?
+//   A) Stops JavaScript execution B) Stops browser's default action C) Clears the form D) Logs the event 
+//    Answer: B 
+//   4️⃣ Which event is used to validate data before sending it? 
+//   A) focus B) submit C) change D) blur
+//     Answer: B 
+//    5️⃣ Which event fires only after the value is changed and focus is removed? 
+//    A) input B) submit C) change D) focus
+//      Answer: C
+//      6️⃣ In which event do we mostly use preventDefault()?
+//       A) focus B) change C) submit D) blur 
+//        Answer: C 
+//       7️⃣ Which method is used to attach an event listener? 
+//       A) addEvent B) eventAttach C) addEventListener D) assignEvent 
+//        Answer: C 
+//       8️⃣ Which event fires continuously while typing in input? 
+//       A) change B) input C) blur D) submit 
+//        Answer: B
+//        9️⃣ In form.addEventListener("submit", function(e){}), what is e?
+//         A) Error B) Event object C) Form value D) Undefined 
+//          Answer: B
+        //  🔟 Which event fires when dropdown selection changes? 
+        //  A) blur B) submit C) change D) focus 
+        //  Answer: C
+
+
+
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Form Validation Example</title>
+<style>
+  .error { color: red; font-size: 14px; }
+  input, select { margin-bottom: 10px; display: block; }
+</style>
+</head>
+
+<body>
+
+<form id="userForm">
+  <label>Name:</label>
+  <input type="text" id="name" />
+  <small id="nameMsg" class="error"></small>
+
+  <label>Email:</label>
+  <input type="email" id="email" />
+  <small id="emailMsg" class="error"></small>
+
+  <label>Role:</label>
+  <select id="role">
+    <option value="">Select</option>
+    <option value="Student">Student</option>
+    <option value="Developer">Developer</option>
+    <option value="Teacher">Teacher</option>
+  </select>
+
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const roleSelect = document.getElementById("role");
+const form = document.getElementById("userForm");
+
+const nameMsg = document.getElementById("nameMsg");
+const emailMsg = document.getElementById("emailMsg");
+
+
+nameInput.addEventListener("focus", () => {
+  nameMsg.textContent = "Enter at least 3 characters";
+});
+
+emailInput.addEventListener("focus", () => {
+  emailMsg.textContent = "Enter a valid email containing @";
+});
+
+
+nameInput.addEventListener("blur", () => {
+  if (nameInput.value.length < 3) {
+    nameMsg.textContent = "Name must be at least 3 characters!";
+  } else {
+    nameMsg.textContent = "";
+  }
+});
+
+emailInput.addEventListener("blur", () => {
+  if (!emailInput.value.includes("@")) {
+    emailMsg.textContent = "Invalid email!";
+  } else {
+    emailMsg.textContent = "";
+  }
+});
+
+roleSelect.addEventListener("change", () => {
+  console.log("Selected Role:", roleSelect.value);
+});
+
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault(); 
+
+  
+  if (nameInput.value.length >= 3 && emailInput.value.includes("@")) {
+    alert("Form Submitted Successfully");
+  } else {
+    alert("Please fix the errors");
+  }
+});
+</script>
+
+</body>
+</html>
+

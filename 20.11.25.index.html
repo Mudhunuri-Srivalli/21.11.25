@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive Color Box</title>
+
+    <style>
+        #colorBox {
+            width: 200px;
+            height: 200px;
+            background-color: lightgrey;
+            border: 2px solid black;
+            margin-bottom: 15px;
+        }
+
+        #colorText {
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Interactive Color Box</h2>
+
+    <div id="colorBox"></div>
+    <div id="colorText">Current Color: lightgrey</div>
+
+    <script>
+        let box = document.getElementById("colorBox");
+        let text = document.getElementById("colorText");
+
+        
+        function setColor(color) {
+            box.style.backgroundColor = color;
+            text.innerText = "Current Color: " + color;
+        }
+
+        
+        box.addEventListener("click", function() {
+            setColor("red");
+        });
+
+        
+        box.addEventListener("dblclick", function() {
+            setColor("blue");
+        });
+
+        
+        box.addEventListener("mouseover", function() {
+            setColor("green");
+        });
+
+        
+        box.addEventListener("mouseout", function() {
+            setColor("lightgrey");
+        });
+
+        
+        document.addEventListener("keypress", function() {
+            let randomColor = "#" + Math.floor(Math.random() * 16777215).toString(16);
+            setColor(randomColor);
+        });
+    </script>
+
+</body>
+</html>
